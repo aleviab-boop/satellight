@@ -81,6 +81,12 @@
         <article class="sim-run-card sim-run-primary"><div class="sim-run-copy"><span class="sim-run-number">NEXT PAPER-BACKED CASE</span><h2>Run the next research iteration</h2><p>Runs the next unused paper study, calculates its reported comparison and saves the material change, source, test conditions and plain-language conclusion.</p></div><button type="button" class="button button-dark" id="run-ai-sweep">✳ Run next research iteration</button></article>
         <div class="sim-run-progress" id="sim-run-progress" hidden role="status" aria-live="polite"><div class="sim-run-progress-steps"><span data-progress-step="connect">1 · Load paper data</span><span data-progress-step="research">2 · Compare compositions</span><span data-progress-step="calculate">3 · Calculate & save</span></div><p id="sim-run-progress-message">Waiting to run.</p></div>
       </div>
+      <section class="panel ai-mixture-panel" aria-labelledby="ai-mixture-title">
+        <div class="ai-mixture-heading"><div><div class="eyebrow">GROQ AI · HYPOTHESIS GENERATOR</div><h2 id="ai-mixture-title">Suggest new mixture ideas</h2><p>Ask AI for fresh material combinations to investigate. These are hypotheses—not measured recipes—and the app will not invent efficiency, radiation-retention or watt results for them.</p></div><button type="button" class="button button-outline" id="suggest-mixtures">Suggest mixture ideas</button></div>
+        <p id="mixture-status" class="mixture-status" role="status" aria-live="polite">Checking Groq connection…</p>
+        <div id="mixture-suggestion-list" class="mixture-suggestion-list"></div>
+        <p class="ai-mixture-boundary">Use published or laboratory measurements to calculate outputs. Add a new AI key only as <code>GROQ_API_KEY</code> in Vercel Environment Variables; the browser never receives the key.</p>
+      </section>
       <div class="sim-run-assumptions"><b>Paper test conditions</b><span>Each study uses its own reported exposure. Electron and proton lab tests are not five-year orbit predictions.</span></div>
       <details class="sim-glossary"><summary><span><b>Glossary: what each value means</b><small>Learn what the current inputs mean and how they affect the calculations.</small></span><span class="glossary-toggle">＋</span></summary><div class="sim-glossary-content">
         <p class="glossary-intro">Key terms used in the results and calculations.</p>
