@@ -310,3 +310,17 @@
 .run-conclusion .conclusion-positive-summary{margin:9px 0;padding:11px 13px;background:#e9eddf;border:1px solid #d9e0cc;border-left:4px solid #819070;border-radius:7px;color:#536247;font-size:12px;font-weight:600;line-height:1.65}
 .run-conclusion .conclusion-positive-summary strong{color:#46543a}
 @media(max-width:640px){.run-conclusion .conclusion-positive-summary{font-size:11px;padding:9px 10px}}
+
+/* Improve readability while keeping labels compact. */
+body{font-size:15px;line-height:1.55}
+.nav-item{font-size:14px}
+.lead,.problem-lead{font-size:15px;line-height:1.6}
+.lead.compact{font-size:14px}
+.metric-card p,.workflow-card p,.scope-panel p,.demo-notice p,.notice-bar span,.result-empty p,.composition-process-steps article>p{font-size:12px;line-height:1.6}
+.field-label{font-size:12px}
+.field-label input,.field-label select,.result-content textarea,.candidate-dialog input{font-size:13px;padding:10px 11px}
+.field-help,.unit-note,.ai-run-hint,.glossary-intro,.glossary-footnote,.sim-history-footnote{font-size:11px;line-height:1.55}
+.eyebrow,.metric-top,.section-note,.workspace-label,.breadcrumb,.local-pill,.side-foot,.run-meta,.run-id{font-size:10px}
+.small-button,.button{font-size:12px}
+.run-conclusion p,.run-conclusion .conclusion-deltas li{font-size:13px;line-height:1.65}
+.run-conclusion>small{font-size:11px;line-height:1.55}
