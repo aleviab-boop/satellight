@@ -14,6 +14,10 @@ Click **Run next research iteration**. The simulator advances through three dist
 
 Each iteration has its own source, stack description, test condition, calculation and plain-language conclusion. Electron and proton studies are not pooled into one ranking because the exposure conditions differ. If you want more iterations, add another study only when it reports a distinct material change and enough comparable measurements.
 
+## AI mixture hypotheses
+
+The Simulator also has a separate **Suggest new mixture ideas** action. It uses Groq to brainstorm three hypothetical compositions, records them in that browser, and asks the model to state the ratio basis, uncertainties and validation checks. These ideas are not measured recipes: the app does not assign them efficiency, radiation-retention, mass or watt outputs. Use sourced or experimental properties before calculating a performance comparison. The API key stays server-side as `GROQ_API_KEY`.
+
 ## Scientific boundaries
 
 This is a paper-based screening calculator, not a chemistry optimizer or full device simulator. It recalculates published results; it does not synthesize a mixture, predict new chemistry, derive radiation damage from orbit or shielding, or establish flight performance. Temperature, total cell mass and specific power remain unknown when the study does not provide sufficient matched data. The reported radiation results are laboratory exposures, not spacecraft mission forecasts.
@@ -22,4 +26,4 @@ The **Mission study** page is separate from this iteration sequence. It can reco
 
 ## Running locally
 
-Node.js 18 or newer is required. No npm install is needed. Run `node server.js` and open http://localhost:4173. The fixed paper calculations need no API key. Optional live AI research needs a server-side provider key in a private `.env`; never commit `.env` or put a secret in browser JavaScript or a public ZIP. A key pasted into chat should be revoked and replaced before use.
+Node.js 18 or newer is required. No npm install is needed. Run `node server.js` and open http://localhost:4173. The fixed paper calculations need no API key. AI mixture suggestions require a Groq key in a private `.env` locally or in Vercel Environment Variables in production. Never commit `.env` or put a secret in browser JavaScript or a public ZIP. A key pasted into chat should be revoked and replaced before use.
