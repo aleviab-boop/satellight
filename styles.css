@@ -324,3 +324,14 @@ body{font-size:15px;line-height:1.55}
 .small-button,.button{font-size:12px}
 .run-conclusion p,.run-conclusion .conclusion-deltas li{font-size:13px;line-height:1.65}
 .run-conclusion>small{font-size:11px;line-height:1.55}
+
+/* Overview text needs to stay readable at a glance. */
+#view-overview .overview-start p{font-size:15px;line-height:1.65}
+#view-overview .plain-details summary{font-size:14px}
+#view-overview .plain-details-body{font-size:14px;line-height:1.7}
+#view-overview .plain-details-body p,#view-overview .plain-details-body li{font-size:14px;line-height:1.7}
+#view-overview .guide-boundary{font-size:13px;line-height:1.65}
+#view-overview .challenge-card p{font-size:14px;line-height:1.65}
+#view-overview .metric-card p,#view-overview .scope-panel p,#view-overview .empty-inline{font-size:14px;line-height:1.65}
+#view-overview .scope-foot span{font-size:9px}
+@media(max-width:640px){#view-overview .overview-start p,#view-overview .plain-details-body,#view-overview .plain-details-body p,#view-overview .plain-details-body li,#view-overview .challenge-card p,#view-overview .metric-card p,#view-overview .scope-panel p,#view-overview .empty-inline{font-size:13px}#view-overview .guide-boundary{font-size:12px}}
