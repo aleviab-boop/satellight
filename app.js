@@ -19,6 +19,7 @@
     ],
     runs:[],
     paperRuns:[],
+    aiMixtureSuggestions:[],
     baselineCompositionDescription:'III–V multijunction reference; exact layer recipe unspecified in the starter data.',
     selectedCandidate:'cand-reduced',
     mode:'manual',
@@ -30,6 +31,7 @@
     state = saved && Array.isArray(saved.candidates) && Array.isArray(saved.runs) ? {...defaultState(),...saved} : defaultState();
   } catch { state = defaultState(); }
   if(!Array.isArray(state.paperRuns)) state.paperRuns=[];
+  if(!Array.isArray(state.aiMixtureSuggestions)) state.aiMixtureSuggestions=[];
   let latestRunId = null;
   let toastTimer;
 
@@ -42,6 +44,45 @@
     const t=document.createElement('div'); t.className='toast'; t.textContent=message; document.body.appendChild(t);
     clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.remove(),2600);
   }
+  function renderMixtureSuggestions(){
+    const list=$('mixture-suggestion-list');
+    if(!list)return;
+    const batches=state.aiMixtureSuggestions.slice(0,5);
+    list.innerHTML=batches.map(batch=>`<article class="ai-mixture-batch"><div class="ai-mixture-batch-head"><b>AI idea batch · ${escapeHtml(new Date(batch.generatedAt).toLocaleString())}</b><span>HYPOTHESES · NOT VERIFIED</span></div><div class="ai-mixture-cards">${batch.suggestions.map((idea,index)=>`<section class="ai-mixture-card"><div class="ai-mixture-card-kicker">IDEA ${index+1} · UNVALIDATED</div><h3>${escapeHtml(idea.name)}</h3><p><b>Proposed composition:</b> ${escapeHtml(idea.composition)}</p><p><b>Ratio basis:</b> ${escapeHtml(idea.mixtureBasis)}</p><p><b>Question to test:</b> ${escapeHtml(idea.designQuestion)}</p><p><b>Why explore it:</b> ${escapeHtml(idea.whyExplore)}</p><p><b>Still unknown:</b> ${escapeHtml(idea.unknowns)}</p><details><summary>Suggested validation steps</summary><ul>${idea.validationChecks.map(step=>`<li>${escapeHtml(step)}</li>`).join('')}</ul></details></section>`).join('')}</div><p class="ai-mixture-disclaimer">${escapeHtml(batch.disclaimer||'AI-generated hypothesis only. No material performance has been measured or calculated.')}</p></article>`).join('');
+  }
+  async function checkMixtureApi(){
+    const status=$('mixture-status');
+    if(!status)return;
+    try{
+      const response=await fetch('/api/ai-mixtures',{headers:{accept:'application/json'}});
+      const data=await response.json();
+      status.classList.toggle('is-ready',Boolean(data.configured));
+      status.classList.toggle('is-missing',!data.configured);
+      status.textContent=data.configured?'Groq is connected. New suggestions will be saved separately from measured paper results.':'Groq key not configured on this deployment. Add GROQ_API_KEY in Vercel Environment Variables, then redeploy.';
+    }catch{
+      status.classList.add('is-missing');
+      status.textContent='AI suggestions need the live website or local server and a server-side GROQ_API_KEY.';
+    }
+  }
+  async function suggestMixtures(){
+    const button=$('suggest-mixtures'),status=$('mixture-status');
+    if(!button||button.disabled)return;
+    button.disabled=true;button.textContent='Generating ideas…';
+    if(status){status.classList.remove('is-ready','is-missing');status.textContent='Asking Groq for new composition hypotheses…';}
+    try{
+      const previousCompositions=state.aiMixtureSuggestions.flatMap(batch=>batch.suggestions.map(idea=>idea.composition)).slice(0,12);
+      const response=await fetch('/api/ai-mixtures',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({goal:'Explore investigational space photovoltaic material mixtures or layer combinations that could reduce reliance on gallium or germanium while maintaining useful photovoltaic behavior. Prefer explicit formula and ratio basis; prioritize testability and state unknowns.',previousCompositions})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||`Mixture request failed (${response.status}).`);
+      const batch={id:uid(),generatedAt:data.generatedAt||new Date().toISOString(),model:data.model||'Groq',suggestions:data.suggestions,disclaimer:data.disclaimer};
+      state.aiMixtureSuggestions.unshift(batch);if(state.aiMixtureSuggestions.length>20)state.aiMixtureSuggestions.length=20;
+      persist();renderMixtureSuggestions();
+      if(status){status.classList.add('is-ready');status.textContent='Saved 3 AI-generated hypotheses. They are not validated and have no calculated power or radiation result.';}
+    }catch(error){
+      if(status){status.classList.add('is-missing');status.textContent=error.message||'Could not generate mixture ideas.';}
+    }finally{button.disabled=false;button.textContent='Suggest mixture ideas';}
+  }
+  $('suggest-mixtures')?.addEventListener('click',suggestMixtures);
   function updateCounts(){
     $('nav-run-count').textContent=state.runs.length;
     $('overview-runs').innerHTML=`${state.runs.length} <small>${state.runs.length===1?'run':'runs'}</small>`;
@@ -980,7 +1021,7 @@
     populateCandidateSelect();fillDefaults();setMode(state.mode||'manual');
     if(state.runs.length){renderLog();renderOverview();renderResult(state.runs[0]);}
     else{renderLog();renderOverview();}
-    renderGlossaryDataset(getBaseline(),state.candidates);renderSimulatorHistory();renderRunPreview();
+    renderGlossaryDataset(getBaseline(),state.candidates);renderSimulatorHistory();renderRunPreview();renderMixtureSuggestions();checkMixtureApi();
     const status=$('ai-connection-status');
     if(status){status.textContent='Published comparison ready · this paper-based calculation does not need an API key.';status.classList.add('connected');}
   }
